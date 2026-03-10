@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Baju UMKM</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+/* Navbar */
+header{
+background:#222;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:22px;
+}
+
+nav a{
+color:white;
+margin-left:15px;
+text-decoration:none;
+}
+
+nav a:hover{
+color:#f0c040;
+}
+
+/* Hero */
+.hero{
+background:url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b") center/cover;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+font-weight:bold;
+}
+
+/* Produk */
+.container{
+padding:30px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+padding:15px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.price{
+color:#e63946;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+button{
+background:#222;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#444;
+}
+
+/* Keranjang */
+.cart{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#222;
+color:white;
+padding:15px;
+border-radius:10px;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Toko Baju UMKM</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#produk">Produk</a>
+<a href="#kontak">Kontak</a>
+</nav>
+</header>
+
+<div class="hero">
+Promo Baju Terbaru 🔥
+</div>
+
+<section class="container" id="produk">
+<h2>Katalog Produk</h2>
+<br>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975928316-7d5c6a3a8c8c">
+<h3>Kaos Polos</h3>
+<p class="price">Rp 80.000</p>
+<button onclick="beli('Kaos Polos')">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<h3>Hoodie Casual</h3>
+<p class="price">Rp 150.000</p>
+<button onclick="beli('Hoodie Casual')">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520974735194-7c1b3c5f5f5b">
+<h3>Kemeja Pria</h3>
+<p class="price">Rp 120.000</p>
+<button onclick="beli('Kemeja Pria')">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<h3>Jaket Denim</h3>
+<p class="price">Rp 200.000</p>
+<button onclick="beli('Jaket Denim')">Beli</button>
+</div>
+
+</div>
+</section>
+
+<div class="cart">
+🛒 Keranjang: <span id="jumlah">0</span>
+</div>
+
+<section class="container" id="kontak">
+<h2>Kontak</h2>
+<br>
+<p>Order via WhatsApp:</p>
+<br>
+<a href="https://wa.me/6281234567890">
+<button>Chat WhatsApp</button>
+</a>
+</section>
+
+<footer>
+<p>© 2026 Toko Baju UMKM</p>
+</footer>
+
+<script>
+let jumlah = 0;
+
+function beli(nama){
+jumlah++;
+document.getElementById("jumlah").innerText = jumlah;
+alert(nama + " ditambahkan ke keranjang!");
+}
+</script>
+
+</body>
+</html>
